@@ -41,13 +41,13 @@ Welcome to the wiki for RNA-Seq Tutorials brought to you by the University of Mi
       <ol start="*">
          <li>[[DESeq2|Intro-to-DESeq2]]</li>
          <ol start="a">
-            <li>Preparing to run DESeq2|Preparing-DESeq2]]</li>
-            <li>Running DESeq2|Running-DESeq2]]</li>
+            <li>[[Preparing to run DESeq2|Preparing-DESeq2]]</li>
+            <li>[[Running DESeq2|Running-DESeq2]]</li>
          </ol>
-         <li>[EdgeR|Intro-to-EdgeR]]</li>
+         <li>[[EdgeR|Intro-to-EdgeR]]</li>
          <ol start="a">
-            <li>Preparing to run EdgeR|Preparing-EdgeR]]</li>
-            <li>Running EdgeR|Running-EdgeR]]</li>
+            <li>[[Preparing to run EdgeR|Preparing-EdgeR]]</li>
+            <li>[[Running EdgeR|Running-EdgeR]]</li>
          </ol>
       </ol>
    <li><strong>Module 4 - Isoform Level Analysis</strong></li>
