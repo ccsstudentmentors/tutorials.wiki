@@ -18,9 +18,7 @@ Every job file that we will write in this tutorial has an analogous header regio
 #BSUB -n 4
 ```
 Let's go through each of these lines one at a time and see what they mean:  
-Line #1: this command is the first thing you need to write in all of your job files. It specifies which scripting language the file uses. 
-In this case (and in all cases in this tutorial), we are using the language bash.
-
+Line #1: this command is the first thing you need to write in all of your job files. It specifies which scripting language the file uses. In this case (and in all cases in this tutorial), we are using the language bash.  
 Lines 2-7 are us telling the computing cluster a few basic things about what we want it to do. For a complete list of the parameters that can be specified here, see [this page](http://ccs.miami.edu/hpc/?page_id=5308).  
 Line #2: the #BSUB means we are telling the pegasus cluster something. That something is specified by which parameter we choose. In this line, we use the -J parameter to specify a name for this job.  
 Line #3: The -o parameter allows us to name the standard output file that will be created by this job's execution. 
