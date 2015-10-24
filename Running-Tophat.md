@@ -17,7 +17,7 @@ Every job file that we will write in this tutorial has an analogous header regio
 #BSUB -q general
 #BSUB -n 4
 ```
-Let's go through each of these lines one at a time and see what they mean:
+Let's go through each of these lines one at a time and see what they mean:  
 Line #1: this command is the first thing you need to write in all of your job files. It specifies which scripting language the file uses. 
 In this case (and in all cases in this tutorial), we are using the language bash.
 
