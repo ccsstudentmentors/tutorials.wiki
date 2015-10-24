@@ -50,6 +50,7 @@ Welcome to the wiki for RNA-Seq Tutorials brought to you by the University of Mi
             <li>[[Running EdgeR|Running-EdgeR]]</li>
          </ol>
       </ol>
+   </ol>
    <li><strong>Module 4 - Isoform Level Analysis</strong></li>
    <ol start="i">
       <li><strong>Coming Soon!</strong></li>
