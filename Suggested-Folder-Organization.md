@@ -1,4 +1,4 @@
-This file shows the basic folder scheme that I will be using/creating throughout this tutorial. 
+Here we discuss the folder schemes I will be using/creating throughout this tutorial. 
 There are two parts to this scheme -- one on Pegasus, and one on your workstation (presumed to be Windows-based) for the final steps of the gene-level analysis
 
 # Gene Level Analysis Scheme
