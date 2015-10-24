@@ -14,7 +14,7 @@ Welcome to the wiki for RNA-Seq Tutorials brought to you by the University of Mi
       <li>[[Loading the FastQ Files onto the server|Loading-files-onto-server]]</li>
    </ol>
    <li><strong>Module 2 - Aligning Reads to the Genome</strong></li>
-      * [[Tophat|Intro-to-Tophat]]
+......* [[Tophat|Intro-to-Tophat]]
       <ol start="i">
          <li>[[Preparing to use Tophat|Preparing-to-use-tophat]]</li>
          <li>[[Running Tophat|Running-tophat]]</li>
