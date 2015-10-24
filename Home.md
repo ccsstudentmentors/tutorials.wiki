@@ -17,8 +17,8 @@ Welcome to the wiki for RNA-Seq Tutorials brought to you by the University of Mi
    <ol>
       <li>[[Tophat|Intro-to-Tophat]]</li>
       <ol start="i">
-         <li>[[Preparing to use Tophat|Preparing-to-use-tophat]]</li>
-         <li>[[Running Tophat|Running-tophat]]</li>
+         <li>[[Preparing to use Tophat|Preparing-to-Use-Tophat]]</li>
+         <li>[[Running Tophat|Running-Tophat]]</li>
       </ol>
       <li>[[STAR|Intro-to-STAR]]</li>
       <ol start="i">
@@ -27,8 +27,7 @@ Welcome to the wiki for RNA-Seq Tutorials brought to you by the University of Mi
       </ol>
       <li>Quality Checking</li>
       <ol start="i">
-         <li>[[Quality Checking Pre-Alignment|QC-reads]]</li>
-         <li>[[Quality Checking Post-Alignment|QC-aligned]]</li>
+         <li><strong>Coming Soon!</strong></li>
       </ol>
       <li>[[Where do I go from here? Gene-level vs Isoform-level analysis|gene-vs-isoform]]</li>
    </ol>
