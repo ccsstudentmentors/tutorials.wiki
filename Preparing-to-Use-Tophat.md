@@ -6,23 +6,33 @@ But if you want the most up-to-date version of either piece of software, you can
 
 # Setup
 To load tophat and bowtie for use on pegasus, simply type the following commands:
-'''
+```
 module load bowtie2/2.2.2
 module load tophat/2.0.11
-'''
+```
 These versions were the most recent available as pegasus modules at the time of writing this guide (June 29th, 2015). When new ones become available, simply use those version numbers instead. To see a complete list of all available modules, type:
-'module avail'
+```
+module avail
+```
 
 Now, to confirm that the modules have been loaded properly, type:
-'which tophat'
+```
+which tophat
+```
 which should return:
-'/share/apps/tophat/2.0.11/tophat'
+```
+/share/apps/tophat/2.0.11/tophat
+```
 
 
 similarly for bowtie2:
-'which bowtie2'
+```
+which bowtie2
+```
 returns:
-'/share/opt/bowtie2/2.2.2/bowtie2'
+```
+/share/opt/bowtie2/2.2.2/bowtie2
+```
 
 
 Great, now that the software is loaded, we need to give it information about the genome to which we want to align our data. This involves three steps:
@@ -38,9 +48,9 @@ For this guide, I am going to arbitrarily choose to use Ensembl. At the time of 
 Human: (ftp://ftp.ensembl.org/pub/release-80/fasta/homo_sapiens/dna/Homo_sapiens.GRCh38.dna.primary_assembly.fa.gz)  
 Mouse: (ftp://ftp.ensembl.org/pub/release-80/fasta/mus_musculus/dna/Mus_musculus.GRCm38.dna.primary_assembly.fa.gz)  
 I would recommend loading this Genome Sequence file onto Pegasus and putting it in the following location:  
-~/RNASeq/GRCh38  
+`~/RNASeq/GRCh38`  
 or   
-~/RNASeq/GRCm38
+`~/RNASeq/GRCm38`
 
 Find other species here: (ftp://ftp.ensembl.org/pub/release-80/fasta/)  
 When selecting which genome assembly file to download (for other species), select the primary_assembly instead of the top-level (if such a distinction is available for the species). The top level contains information about additional haplotypes that will not be useful in RNA-Seq analysis. You should also select the file that is called .dna. or .dna_sm. rather than .dna_rm. These phrases refer to the masking of the genome. .dna. is unmasked, .dna_sm. is 'soft-masked' by making repeat regions be lowercase nucleotides (makes no difference to any aligners that I know of). The .dna_rm. files have repeat regions converted to Ns. This will cause issues with RNA-Seq analysis by artificially removing part of your signal (not to mention that masking is far from perfect anyway). 
@@ -52,16 +62,24 @@ Pre-built indexes for Bowtie2 can be found on its home page: http://bowtie-bio.s
 However, it does not have options for the newest version of the Ensembl version of the genome yet for mice or humans, so we will just have to build this index ourselves (which users of other species will probably have to do anyway).
 Bowtie2 has a command to build this index out of the genome sequence file. 
 Navigate to the folder containing your genome sequence file. Let's say it is at  
-~/RNASeq/GRCh38/Homo_sapiens.GRCh38.dna.primary_assembly.fa.gz
+`~/RNASeq/GRCh38/Homo_sapiens.GRCh38.dna.primary_assembly.fa.gz`
 Then change to that directory:
-'cd ~/RNASeq/GRCh38'
+```
+cd ~/RNASeq/GRCh38
+```
 rename the fasta file to something a bit easier to deal with:
-'mv Home_sapiens.GRCh38.dna.primary_assembly.fa.gz GRCh38.fa.gz'
+```
+mv Home_sapiens.GRCh38.dna.primary_assembly.fa.gz GRCh38.fa.gz
+```
 Unzip it:
-'gunzip GRCh38.fa.gz'
+```
+gunzip GRCh38.fa.gz
+```
 then enter this command:
-'bowtie2-build -f GRCh38.fa GRCh38'
-This will create a series of files called GRCh38.1.bt2, GRCh38.rev.1.bt2, GRCh38.2.bt2, etc
+```
+bowtie2-build -f GRCh38.fa GRCh38
+```
+This will create a series of files called GRCh38.1.bt2, GRCh38.rev.1.bt2, GRCh38.2.bt2, etc.
 
 Genome annotation:
 Human: (ftp://ftp.ensembl.org/pub/release-80/gtf/homo_sapiens/Homo_sapiens.GRCh38.80.gtf.gz)  
@@ -69,7 +87,9 @@ Mouse: (ftp://ftp.ensembl.org/pub/release-80/gtf/mus_musculus/Mus_musculus.GRCm3
 Find other species here: (ftp://ftp.ensembl.org/pub/release-80/gtf/)  
 Place and unzip this annotation file in the same folder as the genome sequence 
 I would also recommend renaming the annotation file the same way we renamed the genome squence file (just for ease of use):
-'mv Homo_sapiens.GRCh38.80.gtf.gz GRCh38.gtf '
+```
+mv Homo_sapiens.GRCh38.80.gtf.gz GRCh38.gtf
+```
 
 Now we are ready to actually run Tophat!
 
