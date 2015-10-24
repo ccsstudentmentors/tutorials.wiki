@@ -14,22 +14,24 @@ Welcome to the wiki for RNA-Seq Tutorials brought to you by the University of Mi
       <li>[[Loading the FastQ Files onto the server|Loading-files-onto-server]]</li>
    </ol>
    <li><strong>Module 2 - Aligning Reads to the Genome</strong></li>
-......* [[Tophat|Intro-to-Tophat]]
+   <ul>
+      <li>[[Tophat|Intro-to-Tophat]]</li>
       <ol start="i">
          <li>[[Preparing to use Tophat|Preparing-to-use-tophat]]</li>
          <li>[[Running Tophat|Running-tophat]]</li>
       </ol>
-      * [[STAR|Intro-to-STAR]]
+      <li>[[STAR|Intro-to-STAR]]</li>
       <ol start="i">
          <li>[[Preparing to use STAR|Preparing-to-use-STAR]]</li>
          <li>[[Running STAR|Running-STAR]]</li>
       </ol>
-      * Quality Checking
+      <li>Quality Checking</li>
       <ol start="i">
          <li>[[Quality Checking Pre-Alignment|QC-reads]]</li>
          <li>[[Quality Checking Post-Alignment|QC-aligned]]</li>
       </ol>
-      * [[Where do I go from here? Gene-level vs Isoform-level analysis|gene-vs-isoform]]
+      <li>[[Where do I go from here? Gene-level vs Isoform-level analysis|gene-vs-isoform]]</li>
+   </ul>
    <li><strong>Module 3 - Gene Level Analysis</strong></li>
    <ol start="i">
       <li>[[Introduction to Gene Level Analysis|Intro-Gene-Level]]</li>
