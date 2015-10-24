@@ -35,7 +35,7 @@ Welcome to the wiki for RNA-Seq Tutorials brought to you by the University of Mi
    <ol start="i">
       <li>[[Introduction to Gene Level Analysis|Intro-Gene-Level]]</li>
       <li>[[Sorting Aligned Reads|Sorting-reads]]</li>
-      <li>[[Counting Reads over Gene Intervals|Counting-reads]]</li>
+      <li>[[Counting Reads over Gene Intervals|Counting-Reads]]</li>
       <li>[[Differential Expression Analysis|Intro-to-Differential-Expression-Analysis]]</li>
       <ol>
          <li>[[DESeq2|Intro-to-DESeq2]]</li>
