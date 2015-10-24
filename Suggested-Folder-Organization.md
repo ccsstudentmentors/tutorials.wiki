@@ -8,7 +8,7 @@ Note: the tilde (~) symbol stands for HOME on unix systems. It basically is the 
 
 ~/RNASeq/  
 <tab>GRCh38/  
-<t>GRCm38/  
+\t GRCm38/  
 	thisProject/  
 		FastQFiles/
 		Control1/
