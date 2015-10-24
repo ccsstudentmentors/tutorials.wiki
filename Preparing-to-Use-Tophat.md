@@ -35,14 +35,14 @@ Before we get started downloading these files, there is an important caveat to d
 For this guide, I am going to arbitrarily choose to use Ensembl. At the time of writing, the most recent genome annotation was GRC38 release 80. So that is what we will use for each model system:
 
 ## Genome sequence file:
-Human: (ftp://ftp.ensembl.org/pub/release-80/fasta/homo_sapiens/dna/Homo_sapiens.GRCh38.dna.primary_assembly.fa.gz)
-Mouse: (ftp://ftp.ensembl.org/pub/release-80/fasta/mus_musculus/dna/Mus_musculus.GRCm38.dna.primary_assembly.fa.gz)
+Human: (ftp://ftp.ensembl.org/pub/release-80/fasta/homo_sapiens/dna/Homo_sapiens.GRCh38.dna.primary_assembly.fa.gz)  
+Mouse: (ftp://ftp.ensembl.org/pub/release-80/fasta/mus_musculus/dna/Mus_musculus.GRCm38.dna.primary_assembly.fa.gz)  
 I would recommend loading this Genome Sequence file onto Pegasus and putting it in the following location:  
 ~/RNASeq/GRCh38  
 or   
 ~/RNASeq/GRCm38
 
-Find other species here: (ftp://ftp.ensembl.org/pub/release-80/fasta/)
+Find other species here: (ftp://ftp.ensembl.org/pub/release-80/fasta/)  
 When selecting which genome assembly file to download (for other species), select the primary_assembly instead of the top-level (if such a distinction is available for the species). The top level contains information about additional haplotypes that will not be useful in RNA-Seq analysis. You should also select the file that is called .dna. or .dna_sm. rather than .dna_rm. These phrases refer to the masking of the genome. .dna. is unmasked, .dna_sm. is 'soft-masked' by making repeat regions be lowercase nucleotides (makes no difference to any aligners that I know of). The .dna_rm. files have repeat regions converted to Ns. This will cause issues with RNA-Seq analysis by artificially removing part of your signal (not to mention that masking is far from perfect anyway). 
 
 Obviously, when new genome annotations come out, use those instead of the release 38, version 80 that we are using now. 
