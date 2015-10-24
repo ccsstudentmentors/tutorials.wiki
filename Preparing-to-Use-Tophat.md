@@ -64,9 +64,9 @@ then enter this command:
 This will create a series of files called GRCh38.1.bt2, GRCh38.rev.1.bt2, GRCh38.2.bt2, etc
 
 Genome annotation:
-Human: (ftp://ftp.ensembl.org/pub/release-80/gtf/homo_sapiens/Homo_sapiens.GRCh38.80.gtf.gz)
-Mouse: (ftp://ftp.ensembl.org/pub/release-80/gtf/mus_musculus/Mus_musculus.GRCm38.80.gtf.gz)
-Find other species here: (ftp://ftp.ensembl.org/pub/release-80/gtf/)
+Human: (ftp://ftp.ensembl.org/pub/release-80/gtf/homo_sapiens/Homo_sapiens.GRCh38.80.gtf.gz)  
+Mouse: (ftp://ftp.ensembl.org/pub/release-80/gtf/mus_musculus/Mus_musculus.GRCm38.80.gtf.gz)  
+Find other species here: (ftp://ftp.ensembl.org/pub/release-80/gtf/)  
 Place and unzip this annotation file in the same folder as the genome sequence 
 I would also recommend renaming the annotation file the same way we renamed the genome squence file (just for ease of use):
 'mv Homo_sapiens.GRCh38.80.gtf.gz GRCh38.gtf '
