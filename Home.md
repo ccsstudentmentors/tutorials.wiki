@@ -14,7 +14,7 @@ Welcome to the wiki for RNA-Seq Tutorials brought to you by the University of Mi
       <li>[[Loading the FastQ Files onto the server|Loading-files-onto-server]]</li>
    </ol>
    <li><strong>Module 2 - Aligning Reads to the Genome</strong></li>
-   <ul>
+   <ol>
       <li>[[Tophat|Intro-to-Tophat]]</li>
       <ol start="i">
          <li>[[Preparing to use Tophat|Preparing-to-use-tophat]]</li>
@@ -31,23 +31,25 @@ Welcome to the wiki for RNA-Seq Tutorials brought to you by the University of Mi
          <li>[[Quality Checking Post-Alignment|QC-aligned]]</li>
       </ol>
       <li>[[Where do I go from here? Gene-level vs Isoform-level analysis|gene-vs-isoform]]</li>
-   </ul>
+   </ol>
    <li><strong>Module 3 - Gene Level Analysis</strong></li>
    <ol start="i">
       <li>[[Introduction to Gene Level Analysis|Intro-Gene-Level]]</li>
       <li>[[Sorting Aligned Reads|Sorting-reads]]</li>
       <li>[[Counting Reads over Gene Intervals|Counting-reads]]</li>
       <li>[[Differential Expression Analysis|Intro-to-Differential-Expression-Analysis]]</li>
-         * [[DESeq2|Intro-to-DESeq2]]
-         <ol start="a">
+      <ol>
+         <li>[[DESeq2|Intro-to-DESeq2]]</li>
+         <ol>
             <li>[[Preparing to run DESeq2|Preparing-DESeq2]]</li>
             <li>[[Running DESeq2|Running-DESeq2]]</li>
          </ol>
-         * [[EdgeR|Intro-to-EdgeR]]
-         <ol start="a">
+         <li>[[EdgeR|Intro-to-EdgeR]]</li>
+         <ol>
             <li>[[Preparing to run EdgeR|Preparing-EdgeR]]</li>
             <li>[[Running EdgeR|Running-EdgeR]]</li>
          </ol>
+      </ol>
    <li><strong>Module 4 - Isoform Level Analysis</strong></li>
    <ol start="i">
       <li><strong>Coming Soon!</strong></li>
