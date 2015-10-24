@@ -14,34 +14,34 @@ Welcome to the wiki for RNA-Seq Tutorials brought to you by the University of Mi
       <li>[[Loading the FastQ Files onto the server|Loading-files-onto-server]]</li>
    </ol>
    <li><strong>Module 2 - Aligning Reads to the Genome</strong></li>
-      *[[Tophat|Intro-to-Tophat]]</li>
+      * [[Tophat|Intro-to-Tophat]]
       <ol start="i">
          <li>[[Preparing to use Tophat|Preparing-to-use-tophat]]</li>
          <li>[[Running Tophat|Running-tophat]]</li>
       </ol>
-      *[[STAR|Intro-to-STAR]]</li>
+      * [[STAR|Intro-to-STAR]]
       <ol start="i">
          <li>[[Preparing to use STAR|Preparing-to-use-STAR]]</li>
          <li>[[Running STAR|Running-STAR]]</li>
       </ol>
-      *Quality Checking</li>
+      * Quality Checking
       <ol start="i">
          <li>[[Quality Checking Pre-Alignment|QC-reads]]</li>
          <li>[[Quality Checking Post-Alignment|QC-aligned]]</li>
       </ol>
-      *[[Where do I go from here? Gene-level vs Isoform-level analysis|gene-vs-isoform]]</li>
+      * [[Where do I go from here? Gene-level vs Isoform-level analysis|gene-vs-isoform]]
    <li><strong>Module 3 - Gene Level Analysis</strong></li>
    <ol start="i">
       <li>[[Introduction to Gene Level Analysis|Intro-Gene-Level]]</li>
       <li>[[Sorting Aligned Reads|Sorting-reads]]</li>
       <li>[[Counting Reads over Gene Intervals|Counting-reads]]</li>
       <li>[[Differential Expression Analysis|Intro-to-Differential-Expression-Analysis]]</li>
-         *[[DESeq2|Intro-to-DESeq2]]</li>
+         * [[DESeq2|Intro-to-DESeq2]]
          <ol start="a">
             <li>[[Preparing to run DESeq2|Preparing-DESeq2]]</li>
             <li>[[Running DESeq2|Running-DESeq2]]</li>
          </ol>
-         *[[EdgeR|Intro-to-EdgeR]]</li>
+         * [[EdgeR|Intro-to-EdgeR]]
          <ol start="a">
             <li>[[Preparing to run EdgeR|Preparing-EdgeR]]</li>
             <li>[[Running EdgeR|Running-EdgeR]]</li>
