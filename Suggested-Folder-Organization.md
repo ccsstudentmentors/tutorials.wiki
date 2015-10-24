@@ -7,8 +7,8 @@ There are two parts to this scheme -- one on Pegasus, and one on your workstatio
 Note: the tilde (~) symbol stands for HOME on unix systems. It basically is the location '/nethome/yourUserName'
 
 ~/RNASeq/  
-</t>GRCh38/  
-</t>GRCm38/  
+<tab>GRCh38/  
+<t>GRCm38/  
 	thisProject/  
 		FastQFiles/
 		Control1/
