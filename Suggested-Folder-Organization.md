@@ -6,18 +6,18 @@ There are two parts to this scheme -- one on Pegasus, and one on your workstatio
 ### Pegasus Folder scheme (for gene-level analysis):
 Note: the tilde (~) symbol stands for HOME on unix systems. It basically is the location '/nethome/yourUserName'
 
-~/RNASeq/  
-<tab>GRCh38/  
-\t GRCm38/  
-	thisProject/  
-		FastQFiles/
-		Control1/
-		Control2/
-		Control3/
-		Experimental1/
-		Experimental2/
-		Experimental3/
-		ReadCounts/
+- ~/RNASeq/  
+  - GRCh38/  
+  - GRCm38/  
+    - thisProject/  
+      - FastQFiles/
+      - Control1/
+      - Control2/
+      - Control3/
+      - Experimental1/
+      - Experimental2/
+      - Experimental3/
+      - ReadCounts/
 
 ### Personal Workstation Folder scheme (for gene-level analysis):
 C:\RNASeq\
