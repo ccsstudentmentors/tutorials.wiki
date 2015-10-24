@@ -15,17 +15,17 @@ Welcome to the wiki for RNA-Seq Tutorials brought to you by the University of Mi
    </ol>
    <li><strong>Module 2 - Aligning Reads to the Genome</strong></li>
    <ol>
-      <li>*[[Tophat|Intro-to-Tophat]]</li>
+      *<li>[[Tophat|Intro-to-Tophat]]</li>
       <ol start="i">
          <li>[[Preparing to use Tophat|Preparing-to-use-tophat]]</li>
          <li>[[Running Tophat|Running-tophat]]</li>
       </ol>
-      <li>*[[STAR|Intro-to-STAR]]</li>
+      *<li>[[STAR|Intro-to-STAR]]</li>
       <ol start="i">
          <li>[[Preparing to use STAR|Preparing-to-use-STAR]]</li>
          <li>[[Running STAR|Running-STAR]]</li>
       </ol>
-      <li>*Quality Checking</li>
+      *<li>Quality Checking</li>
       <ol start="i">
          <li>[[Quality Checking Pre-Alignment|QC-reads]]</li>
          <li>[[Quality Checking Post-Alignment|QC-aligned]]</li>
