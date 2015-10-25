@@ -4,8 +4,8 @@ Go ahead and make additional folders there for our eventual output:
 C:\RNASeq\DESeq2Output\
 C:\RNASeq\DESeq2DEGenes\
 ```
-Step 2: Download and install R: (https://cran.r-project.org/bin/windows/base/)  
-Step 3: Donwload and install R-Studio: (https://www.rstudio.com/products/rstudio/download/)   
+Step 2: Download and install R: https://cran.r-project.org/bin/windows/base/  
+Step 3: Donwload and install R-Studio: https://www.rstudio.com/products/rstudio/download/   
 Step 4: Launch R-Studio. Move to your RNA-Seq directory with the following command:
 ```
 setwd('C:/RNASeq/')
