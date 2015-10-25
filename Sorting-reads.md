@@ -39,7 +39,7 @@ The first seven lines of this bamSort job file are essentially the same as they 
 The naming of the job and its standard output and error files has just been updated to reflect this new task. 
 
 Lines 9-11 show examples of running the samtools sort command on the outputs of tophat alignment for three control samples.
-In each case, we call the executable file 'samtools' first. The computer knows where this file is because we loaded the samtools module earlier (see the readme file). 
+In each case, we call the executable file 'samtools' first. The computer knows where this file is because we loaded the samtools module earlier. 
 Within the samtools file, there are numerous tools that can be run, so the next thing we do on each line is to specify that we want to use the 'sort' tool.
 By default, the 'sort' tool sorts the reads based on their position on chromosomes. But we want to sort the reads based on their names (so read pairs show up together). To do that, we enter the '-n' parameter. 
 After that, we tell the program where our input bam file is.
