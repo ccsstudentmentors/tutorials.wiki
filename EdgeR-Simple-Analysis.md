@@ -57,7 +57,7 @@ setwd('C:/RNASeq/EdgeRDEGenes/')
 write.table(nameResSig, file='ExperimentalvsControl_DE_pVal0.05.txt',sep='\t',quote=FALSE)
 ```
 
-Line #1 loads EdgeR into memory. After EdgeR has been installed (which we did in the [[preparing to run EdgeR section|Preparing-EdgeR]], we need to load it each time we start R.  
+Line #1 loads EdgeR into memory. After EdgeR has been installed (which we did in the [[preparing to run EdgeR section|Preparing-EdgeR]]), we need to load it each time we start R.  
 Line #2 creates a variable called 'directory' that we will use several times in this script. The directory specified here should be the one that contains the readCount files  
 Line #3 moves us to that directory specified in line 2  
   
