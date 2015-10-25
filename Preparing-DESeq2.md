@@ -26,4 +26,6 @@ Step 7: Load DESeq2
 library(DESeq2)
 ```
 
-Proceed to the section on [[DESeq2 data analysis|Running-DESeq2]].
+Proceed to the section on [[simple DESeq2 data analysis|DESeq2-Simple-Analysis]].  
+If you used gene names instead of Ensembl IDs when counting reads, head to [[this section instead|DESeq2-Simple-Analysis-Gene-Name]].
+If you performed a complex RNA-Seq experiment with more than one experimental group and one control group, read through the simple analysis section first, then head to the section on [[multi-variate analysis with DESeq2|DESeq2-Multivariate-Analysis]]. 
