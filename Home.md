@@ -49,7 +49,6 @@ Welcome to the wiki for RNA-Seq Tutorials brought to you by the University of Mi
          <ol>
             <li>[[Preparing to run EdgeR|Preparing-EdgeR]]</li>
             <li>[[Simple EdgeR Analysis|EdgeR-Simple-Analysis]]</li>
-            <li>[[Simple EdgeR Analysis using Gene Names|EdgeR-Simple-Analysis-Gene-Name]]</li>
             <li>[[EdgeR Analysis with Multiple Variables|EdgeR-Multivariate-Analysis]]</li>
          </ol>
       </ol>
