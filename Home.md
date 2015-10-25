@@ -41,12 +41,16 @@ Welcome to the wiki for RNA-Seq Tutorials brought to you by the University of Mi
          <li>DESeq2</li>
          <ol>
             <li>[[Preparing to run DESeq2|Preparing-DESeq2]]</li>
-            <li>[[Running DESeq2|Running-DESeq2]]</li>
+            <li>[[Simple DESeq2 Analysis|DESeq2-Simple-Analysis]]</li>
+            <li>[[Simple DESeq2 Analysis using Gene Names|DESeq2-Simple-Analysis-Gene-Name]]</li>
+            <li>[[DESeq2 Analysis with Multiple Variables|DESeq2-Multivariate-Analysis]]</li>
          </ol>
          <li>EdgeR</li>
          <ol>
             <li>[[Preparing to run EdgeR|Preparing-EdgeR]]</li>
-            <li>[[Running EdgeR|Running-EdgeR]]</li>
+            <li>[[Simple EdgeR Analysis|EdgeR-Simple-Analysis]]</li>
+            <li>[[Simple EdgeR Analysis using Gene Names|EdgeR-Simple-Analysis-Gene-Name]]</li>
+            <li>[[EdgeR Analysis with Multiple Variables|EdgeR-Multivariate-Analysis]]</li>
          </ol>
       </ol>
    </ol>
