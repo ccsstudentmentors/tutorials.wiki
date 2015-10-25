@@ -2,7 +2,7 @@ This section discusses the general method to approach analysis of more complex R
 
 In this example, we will be looking at a situation where we have two experimental groups (treatments A and B) that both share a single control group. But the approach outlined here can be easily expanded to any number of treatment groups where we need to specify any possible set of comparisons between the groups. If you have any questions about how to do that, just come and talk to us!
 
-One final note, this approach assumes you [[counted your reads|Counting-Reads]] over gene_id instead of gene_names. If you used gene_names, you will have to add in the lessons learned from the [[Simple DESeq2 Analysis Using Gene Names|Simple-DESeq2-Analysis-Gene-Name]]. 
+One final note, this approach assumes you [[counted your reads|Counting-Reads]] over gene_id instead of gene_names. If you used gene_names, you will have to add in the lessons learned from the [[Simple DESeq2 Analysis Using Gene Names|DESeq2-Simple-Analysis-Gene-Name]]. 
 
 Alright, let's get started!
 
