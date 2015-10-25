@@ -76,7 +76,7 @@ Line #3 moves us to that directory specified in line 2
 Lines 6-14 load each of the example files into memory as data frames.  
 Each of these data frames will have two columns (called V1 and V2, by default) where the first column is the gene name and the second is the count of reads aligned to that gene in this sample.   
 
-# combine data sets into a matrix
+### combine data sets into a matrix
 Lines 17-23 take this loaded data and roll it together into a data frame.    
 Line #17 takes the second columns (the read counts) of each of the sample data frames and concatenates them together into one big data frame, so each column of this new matrix has the read counts from a single sample.   
 Line #18 labels the rows of that data frame with the correct gene names.   
