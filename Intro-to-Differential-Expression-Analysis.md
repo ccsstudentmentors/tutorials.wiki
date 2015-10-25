@@ -8,4 +8,4 @@ If you are looking for the easiest one to start with, I'd go with DESeq2. If you
 
 Both analyses start with the set of files containing the read counts per gene for each sample.
 
-So, just head to the section for [[DESeq2|Intro-to-DESeq2]] or [[EdgeR|Intro-to-EdgeR]]. 
+So, just head to the section for [[DESeq2|Preparing-DESeq2]] or [[EdgeR|Preparing-EdgeR]]. 
