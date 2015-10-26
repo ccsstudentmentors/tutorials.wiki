@@ -20,5 +20,5 @@ Pros:
 * You can still observe gene level changes in expression -- you just also have more information about what is happening to different forms of that gene.
 
 Cons:
-* You get substantially less power in testing differential expression (partly because there will always be more transcripts than genes, and partly just due to a weakness in cufflinks itself).
+* You get substantially less power in testing differential expression (partly because there will always be more transcripts than genes, and partly just due to a weakness in the software package Cufflinks itself).
 * Results are often difficult to interpret and difficult to validate in the lab.
