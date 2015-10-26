@@ -1,7 +1,7 @@
 # Creating a job file
-On Pegasus, head to `~/RNASeq/thisProject/Control1/` and we will use the text editor vi to make our first job file. 
+On Pegasus, head to `~/RNASeq/thisProject/Control1/` and we will use the vi text editor to make our first job file. 
 
-NB: To learn more about the vi editor, visit this [vi tutorial](http://www.tutorialspoint.com/unix/unix-vi-editor.htm) or find an easy tutorial on YouTube. It is not as difficult as it seems, and will make your life as an analyst a lot easier.
+<small>NB: To learn more about the vi editor, visit this [vi tutorial](http://www.tutorialspoint.com/unix/unix-vi-editor.htm) or find an easy tutorial on YouTube. It is not as difficult as it seems, and will make your life as an analyst a lot easier.
 
 ```
 mv ~/RNASeq/thisProject/Control1/
