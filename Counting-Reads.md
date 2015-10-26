@@ -1,16 +1,22 @@
 Now that you have sorted your aligned read bam files, it is time to count how many reads aligned to the genomic regions belonging to each gene.
 
-While cufflinks takes a very intense statistical approach to resolving different isoforms and calculating differential expression, gene level analysis is much more straightforward: For each read that was produced by the HiSeq machine for this experiment, we align it to the genome. (Done!) Then we ask if that place where it aligned is an exon of a gene (this is our current step). If so, we give a 'point' to that gene. We repeat this counting process for all of our tens of millions of reads for each sample. At the end, for each sample, we have a list of genes and their corresponding number of read counts (points) for this sample. Then we use our replicate samples of our control and experimental conditions to calculate the average number of read counts for each gene for the control and experimental groups (and the variance of the counts around that average). Then we are basically just performing a big statistical comparison (similar to an ANOVA) to ask if the number of read counts assigned to each particular gene changed significantly between the control and experimental groups (controlling for the different total number of reads in each sample).
+While cufflinks takes a very intense statistical approach to resolving different isoforms and calculating differential expression, gene level analysis is much more straightforward: For each read that was produced by the HiSeq machine for this experiment, we align it to the genome. (Done in previous tutorial!) 
 
-Ok, so performing this counting of the reads could be really difficult and annoying to do, but fortunately someone (named Simon Anders) has written an awesome program that does this all for us. That program is called HTSeq-count.
+Then we ask if that place where it aligned is an exon of a gene (this is our current step). If so, we give a 'point' to that gene. We repeat this counting process for all of our tens of millions of reads for each sample. At the end, for each sample, we have a list of genes and their corresponding number of read counts (points) for this sample. 
+
+Then we use our replicate samples of our control and experimental conditions to calculate the average number of read counts for each gene for the control and experimental groups (and the variance of the counts around that average). 
+
+After that we are basically just performing a big statistical comparison (similar to an ANOVA) to ask if the number of read counts assigned to each particular gene changed significantly between the control and experimental groups (controlling for the different total number of reads in each sample).
+
+Ok, so performing this counting of the reads could be really difficult and annoying to do, but fortunately someone (named Simon Anders) has written an awesome program that does all this for us. That program is called HTSeq-count.
 
 ## Counting reads over gene intervals
-Let's create a new job file for counting these reads:
+Using the vi editor, let's create a new job file for counting these reads:
 ```
 cd ~/RNASeq/thisProject/
 vi getReadCounts.job
 ```
-Now, go into 'insert' mode (hit the `i` button) and enter the following:
+Now, go into vi editor's 'insert' mode by hitting the `i` button, and enter the following:
 
 ```
 #!/bin/bash
@@ -28,19 +34,20 @@ Now, go into 'insert' mode (hit the `i` button) and enter the following:
 /share/opt/python/2.7.3/bin/htseq-count -f bam -r name -i gene_name Control1/Control1_accepted_hits.nameSorted.bam ~/RNASeq/GRCh38/GRCh38.gtf > ReadCounts/Control1.geneNameCounts.txt
 ```
 
-The first seven lines of the job file are the standard job file header, updated so the naming matches this application
+The first seven lines of the job file are the standard job file header, updated so the naming matches this application.
 
 There are two examples of how to run the HTSeq-count script here. Essentially the only difference is whether you want to deal with the genes using their Ensembl gene IDs or their official gene symbols. 
-Either way is fine and will work for either EdgeR or DESeq. However, I recommend sticking with the geneIDs for now and then converting over to the gene names later (which we will cover). I recommend this for two reasons:
+Either way is fine and both will work for downstream applications such as EdgeR or DESeq. However, I recommend sticking with the geneIDs for now and then converting over to the gene names later (which we will cover). There are two main reasons for doing it this way:
 First, the gene names can sometimes be ambiguous whereas the gene IDs never are. We want to limit the number of steps with any ambiguiuty in them.
-Second, using the geneIDs allows us to more easily import this data into DESeq2 (it should theoretically also work for the gene names, but I have never gotten it to work properly that way). 
+Second, using the geneIDs allows us to more easily import this data into DESeq2 (it should theoretically also work for the gene names, but it doesn't really, possibly because of reason 1). 
 
-So, the first thing we do in both of these examples is to state that we want to execute the htseq-count python script by giving its absolute location to the computer. 
-After that, we use the -f parameter to tell it what format our input data is in, which is bam format.
-Then, we use the -r parameter to tell it how our reads were sorted (you can choose between 'name' as shown here or 'pos' if you sorted by positon). If you did sort by position and have paired ended reads, I recommend running this job on the 'bigmem' queue to ensure you don't run out of memory. Otherwise, just stick with the 'general' queue as we are in the example.
-Next, we use the -i parameter to tell the script what name to use to group exons together. This essentially boils down to picking between using exons that belong to a particular 'gene_id' or exons that belong to a particular 'gene_name'. So select one of those options. 
-Then, we tell the script where to find our sorted input bam file.
-Finally, we tell the script where to put our output. We use the '>' symbol to funnel the output into this specified file. Otherwise, it would have spat the output out to the console. 
+So, what does our code mean?
+* The first thing we do in both of these examples is to state that we want to execute the htseq-count python script by giving its absolute location to the computer. 
+* After that, we use the -f parameter to tell it what format our input data is in, which is bam format.
+* Then, we use the -r parameter to tell it how our reads were sorted (you can choose between 'name' as shown here or 'pos' if you sorted by positon). If you did sort by position and have paired ended reads, I recommend running this job on Pegasus' 'bigmem' queue to ensure you don't run out of memory. Otherwise, just stick with the 'general' queue as we are in this example.
+* Next, we use the -i parameter to tell the script what name to use to group exons together. This essentially boils down to picking between using exons that belong to a particular 'gene_id' or exons that belong to a particular 'gene_name'. So select one of those options. 
+* Then, we tell the script where to find our sorted input bam file.
+* And finally, we tell the script where to put our output. We use the '>' symbol to funnel the output into this specified file. Otherwise, it would have spat the output out to the console. 
 
 Select which way you want to run this script, and submit it to the cluster with this command:
 ```
