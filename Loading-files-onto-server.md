@@ -3,6 +3,6 @@ At this point, you may be confused about how to take files from your PC or a har
 If you are using the University of Miami Pegasus computing cluster, our Center for Computational Sciences has an [excellent guide on this topic] (http://ccs.miami.edu/hpc/?page_id=6568).
 You might also benefit from their guides on the basic usage of Pegasus.
 
-If you do not have a Pegasus account, request one [here](http://portal.ccs.miami.edu/portal)
+If you do not yet have a Pegasus account, request one [here](http://portal.ccs.miami.edu/portal).
 
 For users of any other computing system, the explanation of how to use an FTP client in the referenced guide is still applicable to you, but you will need to figure out your host address and some of the other specifics on your own.
