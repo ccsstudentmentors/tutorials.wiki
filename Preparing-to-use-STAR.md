@@ -28,7 +28,7 @@ You have to install STAR before you use it.
 
 3. Download the appropriate STAR executable. (Select **STAR** or **STARlong**. Right click **View Raw** and select **copy link address.**  In your terminal, navigate to the appropriate folder and download STAR. 
 ```
-wget https://github.com/alexdobin/STAR/blob/master/bin/Linux_x86_64/STAR?raw=true --no-check-certificate`
+wget https://github.com/alexdobin/STAR/blob/master/bin/Linux_x86_64/STAR?raw=true --no-check-certificate
 chmod u+x STAR
 ```
 > STARlong is more efficient for reads > 200b but is incompatible with Cufflinks. 'No check certificate' allows us to download from GitHub. 'chmod' allows us to execute STAR. 
