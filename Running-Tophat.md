@@ -1,11 +1,14 @@
 # Creating a job file
 On Pegasus, head to `~/RNASeq/thisProject/Control1/` and we will use the text editor vi to make our first job file. 
+
+NB: To learn more about the vi editor, visit this [vi tutorial](http://www.tutorialspoint.com/unix/unix-vi-editor.htm) or find an easy tutorial on YouTube. It is not as difficult as it seems, and will make your life as an analyst a lot easier.
+
 ```
 mv ~/RNASeq/thisProject/Control1/
 vi Tophat_Control1.job
 ```
 
-To type things into a file that has been opened (or created as above) using the vi editor, type `i` and then you will be free to type as normal. 
+The vi editor opens a file in "command mode". To convert to "insert mode", type `i`, and then you will be free to type as normal. 
 
 Every job file that we will write in this tutorial has an analogous header region which has the following structure:
 ```
@@ -118,6 +121,5 @@ samtools view accepted_hits.bam | head -100
 The [pipe] head -100 is not necessary, but otherwise the command will spit out tens of millions of lines of information to your screen. And nobody really wants that. This addition only shows the first 100 lines of the file.
 
 Anyway, you now need to choose how you want to analyze the rest of your data. The easiest way to make this decision is to choose whether you want to look at gene-level information or isoform-level information and then head to those corresponding tutorials! We have a short discussion of the pros and cons of each of those analysis approaches [[here|gene-vs-isoform]]. 
-
 
 
