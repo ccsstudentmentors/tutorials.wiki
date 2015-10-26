@@ -28,7 +28,7 @@ You have to install STAR before you use it.
 
 3. Download the appropriate STAR executable. (Select **STAR** or **STARlong**. Right click **View Raw** and select **copy link address.**  In your terminal, navigate to the appropriate folder and download STAR. 
 `wget https://github.com/alexdobin/STAR/blob/master/bin/Linux_x86_64/STAR?raw=true --no-check-certificate`
-'chmod u+x STAR'
+`chmod u+x STAR`
 
 > STARlong is more efficient for reads > 200b but is incompatible with Cufflinks. 'No check certificate' allows us to download from GitHub. 'chmod' allows us to execute STAR. 
 
@@ -39,18 +39,35 @@ You have to install STAR before you use it.
 Before we run STAR, we have to generate the genome we are going to align to. 
 You need reference genome sequences (FASTA files) and an annotation file (.GTF) [**MATT WRITE HERE!**]
 
+```
 Basic Options for STAR: 
---runThreadN NumberOfThreads
---runMode genomeGenerate
---genomeDir /path/to/genomeDir
---genomeFastaFiles /path/to/genome/fasta1 /path/to/genome/fasta2 ...
---sjdbGTFfile /path/to/annotations.gtf
---sjdbOverhang ReadLength-1 
+ --runThreadN NumberOfThreads
+ --runMode genomeGenerate
+ --genomeDir /path/to/genomeDir
+ --genomeFastaFiles /path/to/genome/fasta1 /path/to/genome/fasta2 ...
+ --sjdbGTFfile /path/to/annotations.gtf
+ --sjdbOverhang ReadLength-1 
+```
 
 > Threads indicates the amount of cores you will be using on Pegasus, sjdbOverhang specifies the length of the sequence around each annotated junction. This ideally is the length of your read "-1". However, you can very frequently use 100 in generic cases. 
 
 Here's an example STAR command to generate genome indices. I stored my newly created directory in a folder called "genomeindices" and I keep my original fasta/annotation files in "Genomefiles"
 
+```
+#!/bin/bash
+#BSUB -J deplex
+#BSUB -o %J.out
+#BSUB -e %J.err
+#BSUB -q bigmem
+#BSUB -W 48:00
+#BSUB -n 16
+#BSUB -r "span[ptile=8]"
+#BSUB -B
+#BSUB -u louiscai@med.miami.edu
+#BSUB -N
+#BSUB -P hlab
+
+/nethome/louiscai/Github/STAR/STAR --runThreadN 16 --runMode genomeGenerate --genomeDir /nethome/louiscai/Github/genomeindices --genomeFastaFiles /nethome/louiscai/Github/Genomefiles/Homo_sapiens.GRCh37.75.dna.primary_assembly.fa --sjdbGTFfile /nethome/louiscai/Github/Genomefiles/gencode.v19.annotation.gtf --sjdbOverhang 100
+```
 
 > STAR requires more RAM than General has. That's why we use bigmem on Pegasus. 
-
