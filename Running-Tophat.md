@@ -1,7 +1,7 @@
 # Creating a job file
 On Pegasus, head to `~/RNASeq/thisProject/Control1/` and we will use the vi text editor to make our first job file. 
 
-<small>NB: To learn more about the vi editor, visit this [vi tutorial](http://www.tutorialspoint.com/unix/unix-vi-editor.htm) or find an easy tutorial on YouTube. It is not as difficult as it seems, and will make your life as an analyst a lot easier.</small>
+<sub>NB: To learn more about the vi editor, visit this [vi tutorial](http://www.tutorialspoint.com/unix/unix-vi-editor.htm) or find an easy tutorial on YouTube. It is not as difficult as it seems, and will make your life as an analyst a lot easier.</sub>
 
 ```
 mv ~/RNASeq/thisProject/Control1/
@@ -21,35 +21,38 @@ Every job file that we will write in this tutorial has an analogous header regio
 #BSUB -n 4
 ```
 Let's go through each of these lines one at a time and see what they mean:  
-Line #1: this command is the first thing you need to write in all of your job files. It specifies which scripting language the file uses. In this case (and in all cases in this tutorial), we are using the language bash.  
-Lines 2-7 are us telling the computing cluster a few basic things about what we want it to do. For a complete list of the parameters that can be specified here, see [this page](http://ccs.miami.edu/hpc/?page_id=5308).  
-Line #2: the #BSUB means we are telling the pegasus cluster something. That something is specified by which parameter we choose. In this line, we use the -J parameter to specify a name for this job.  
-Line #3: The -o parameter allows us to name the standard output file that will be created by this job's execution. 
+**Line #1**: this command is the first thing you need to write in all of your job files. It specifies which scripting language the file uses. In this case (and in all cases in this tutorial), we are using the language bash.
+  
+**Lines 2-7** are us telling the computing cluster a few basic things about what we want it to do. For a complete list of the parameters that can be specified here, see [this page](http://ccs.miami.edu/hpc/?page_id=5308). 
+* Line #2: the #BSUB means we are telling the pegasus cluster something. That something is specified by which parameter we choose. In this line, we use the -J parameter to specify a name for this job.  
+* Line #3: The -o parameter allows us to name the standard output file that will be created by this job's execution. 
 Most jobs will create a standard output and a standard error file filled with information about the job's run/execution (the output file) or any errors that it ran into (the error file).  
 In most cases (I don't know of any exceptions), these files are distinct from the result files created by the execution of the specific job.  
-Line #4: The -e parameter allows us to name the standard error file that I referred to before.   
-Line #5: The -W parameter allows us to specify the time limit for how long to allow the job to run. The time is specified as HH:MM (two digits of hours separated by a colon, then two digits of minutes).  
-Line #6: The -q parameter allows us to choose which of Pegasus' predefined queues to use for this job. Each queue serves a different purpose and has different types of computers available. But in most cases, you will just use the 'general' queue. See [this page](http://ccs.miami.edu/hpc/?page_id=6271) for more information.  
-Line #7: The -n parameter allows us to request a particular number of processors for this job.
+* Line #4: The -e parameter allows us to name the standard error file that I referred to before.   
+* Line #5: The -W parameter allows us to specify the time limit for how long to allow the job to run. The time is specified as HH:MM (two digits of hours separated by a colon, then two digits of minutes).  
+* Line #6: The -q parameter allows us to choose which of Pegasus' predefined queues to use for this job. Each queue serves a different purpose and has different types of computers available. But in most cases, you will just use the 'general' queue. See [this page](http://ccs.miami.edu/hpc/?page_id=6271) for more information.  
+* Line #7: The -n parameter allows us to request a particular number of processors for this job.
 
-See? Not too bad. Now we just need one more line of code in this job file which actually tells Tophat to run (and how to run) on this particular file. The syntax of this line will depend on what format your data is in. We will cover the four most common situations below. 
+See? That wasn't too bad. 
+Now we just need one more line of code in this job file which actually tells Tophat to run (and how to run) on this particular file. The syntax of this line will depend on what format your data is in. We will cover the four most common situations below. 
 
-But first, lets talk about the different parameters that we will be using when calling tophat:
+But first, let's talk about the different parameters that we will be using when calling tophat:
 ### Tophat parameters
 The complete list of these parameters and their official descriptions are located [here](http://ccb.jhu.edu/software/tophat/manual.shtml).
 
 First, we call the executable file 'tophat'. The computer knows where this executable file is because we loaded the tophat module earlier (see the section on [[Preparing to Use Tophat|Preparing-to-Use-Tophat]]).  
-Next, we specify two optional parameters. You don't have to set/use these parameters if you don't want to.  
-The first is the -G parameter which allows us to specify a genomic annotation to use. Tophat does not technically need this information. It can generate compute a transcriptome de novo, but giving it this genomic annotation provides a nice starting point to guide its efforts.   
-The second optional parameter is -o which allows us to set the name of the directory where the output will be placed. I like to set this to the current directory (whichever directory you are in when you submit the job file) by setting the value to '.' (which basically means 'here').   
-Setting this -o parameter this way is more of a personal preference than anything else.   
 
-Now on to the required parameters!   
-The optional parameters were all denoted by a dash (-) because you can choose to set any or none of them, but the required parameters do not get named in that way.   
-Tophat just expects you to put them where they need to be and in the correct order.  
+Next, we specify two _optional_ parameters. You don't have to set/use these parameters if you don't want to.  
+1. The first is the -G parameter which allows us to specify a genomic annotation to use. Tophat does not technically need this information. It can generate compute a transcriptome de novo, but giving it this genomic annotation provides a nice starting point to guide its efforts.   
+2. The second optional parameter is -o which allows us to set the name of the directory where the output will be placed. I like to set this to the current directory (whichever directory you are in when you submit the job file) by setting the value to '.' (which basically means 'here'). Setting this -o parameter this way is more of a personal preference than anything else, but it works well for keeping everything organized.   
+
+Now on to the _required_ parameters!   
+The optional parameters were all denoted by a dash (-) because you are writing in unix and this is the way unix understands code that contains options. You can choose to set any or none of them. 
+
+The required parameters do not get written in the same way. Tophat just expects you to put them where they need to be and in the correct order.  
 The first required parameter that tophat expects is the 'base name' of the genome sequence/index data.  
 Remember back in the [[Preparing to Use Tophat|Preparing-to-Use-Tophat]] file when we made those files called GRCh38.fa, GRCh38.1.bt2, GRCh38.rev.1.bt2, etc (or similarly with GRCm38 for mouse)? Well this parameter wants us to specify the name leading up to that first decimal.  
-So, we tell tophat which folder we put all of those files in. And then end with 'GRCh38' (or 'GRCm38' for mouse). Tophat knows that the files are going to have the extensions '.fa', '.1.bt2', etc. So, we are providing it with all the information it needs to find that whole set of files.
+So, we tell tophat which folder we put all of those files in. And then end with 'GRCh38' (or 'GRCm38' for mouse). Tophat knows that the files are going to have the extensions '.fa', '.1.bt2', etc. and this way we are providing it with all the information it needs to find that whole set of files.
 
 After specifying the name and location of the genomic sequence and index files, all tophat still needs to know is where the fastq files are for this sample.
 
@@ -121,5 +124,4 @@ samtools view accepted_hits.bam | head -100
 The [pipe] head -100 is not necessary, but otherwise the command will spit out tens of millions of lines of information to your screen. And nobody really wants that. This addition only shows the first 100 lines of the file.
 
 Anyway, you now need to choose how you want to analyze the rest of your data. The easiest way to make this decision is to choose whether you want to look at gene-level information or isoform-level information and then head to those corresponding tutorials! We have a short discussion of the pros and cons of each of those analysis approaches [[here|gene-vs-isoform]]. 
-
 
