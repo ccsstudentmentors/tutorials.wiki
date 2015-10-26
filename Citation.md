@@ -1,1 +1,1 @@
-Stub page
+You may cite these pages by naming the "CCS Student Mentors Wiki" and adding a hyperlink. Thank you for your acknowledgement!
