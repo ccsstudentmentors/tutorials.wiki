@@ -37,9 +37,9 @@ returns:
 
 Great, now that the software is loaded, we need to give it information about the genome to which we want to align our data. This involves three steps:
 
-First, we need to download the genome sequence as a fasta file
-Second, we need to download (or construct) an indexed version of the genome for bowtie2 to work with
-Third, we need to download an annotation file containing all the known genes and transcripts for this genome. This third step is technically optional, but it helps to improve the accuracy of splice junction calling and is generally recommended. We are also going to need this file when we quantify the transcripts present, so might as well use it now too. 
+* First, we need to download the genome sequence as a fasta file
+* Second, we need to download (or construct) an indexed version of the genome for bowtie2 to work with
+* Third, we need to download an annotation file containing all the known genes and transcripts for this genome. This third step is technically optional, but it helps to improve the accuracy of splice junction calling and is generally recommended. We are also going to need this file when we quantify the transcripts present, so might as well use it now too. 
 
 Before we get started downloading these files, there is an important caveat to discuss. There are two major "versions" of most genomes. One is the NCBI version, the other is the Ensembl version. They are essentially the same set of As,Ts,Cs and Gs but the NCBI version starts counting the nucleotides on each chromosome from 0, while Ensembl starts counting from 1. It doesn't matter which version you use, both are perfectly fine, but you need to be consistent and get all three of the above file sets from the same source. If you mix them up, you will have a lot of confusion to deal with in any downstream analysis, especially analysis that might involve annotations of regulatory elements or SNPs.
 
