@@ -4,5 +4,5 @@ These tutorials were created by the University of Miami's [Center for Computatio
 * Matt Field (and others from his lab) wrote the section about the STAR aligner, and 
 * Hema Raju wrote module 4 on Isoform level analysis
 
-The CCS Student Mentors are headed by Dr. Sawsan Khuri, the Director of Engagement for the Center for Computational Science. 
+The CCS Student Mentors Program is coordinated by Dr. Sawsan Khuri, the Director of Engagement for the Center for Computational Science. 
 
