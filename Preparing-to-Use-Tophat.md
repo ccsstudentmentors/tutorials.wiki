@@ -1,8 +1,8 @@
 # Intro
 
-Tophat was built on top of the non-splice-aware aligner Bowtie. So in order to use Tophat, you must also have bowtie available. Tophat and bowtie are both available as modules on pegasus to simply load and use. 
+Tophat was built on top of the non-splice-aware aligner Bowtie. So in order to use Tophat, you must also have Bowtie available. Tophat and Bowtie are both available as modules on Pegasus to simply load and use. 
 
-But if you want the most up-to-date version of either piece of software, you can also install your own copy. The admins at CCS do a pretty good job keeping the list of available programs up to date with new versions though, so there is not much reason to install your own (unless you need to use the same versions of all pieces of software as a collaborator or something like that). If you choose to install your own version, we can help you do that in person. But describing that process is currently outside the scope of this tutorial. The rest of this tutorial will operate under the assumption that you are using the built-in tophat and bowtie modules.
+CCS does a pretty good job of keeping the list of available programs up to date with new versions installed fairly promptly, but if you wanted to, you can also install your own copy, say in order to use the same versions of all pieces of software as a collaborator or something like that. If you choose to install your own version, the CCS Student Mentors can help you do that in person, but describing that process is currently outside the scope of this tutorial. The rest of this tutorial will operate under the assumption that you are using the built-in Tophat and Bowtie modules available on Pegasus.
 
 # Setup
 To load tophat and bowtie for use on pegasus, simply type the following commands:
@@ -36,26 +36,29 @@ returns:
 
 
 Great, now that the software is loaded, we need to give it information about the genome to which we want to align our data. This involves three steps:
+
 First, we need to download the genome sequence as a fasta file
 Second, we need to download (or construct) an indexed version of the genome for bowtie2 to work with
 Third, we need to download an annotation file containing all the known genes and transcripts for this genome. This third step is technically optional, but it helps to improve the accuracy of splice junction calling and is generally recommended. We are also going to need this file when we quantify the transcripts present, so might as well use it now too. 
 
-Before we get started downloading these files, there is an important caveat to discuss. There are two major "versions" of most genomes. One is the NCBI version, the other is the Ensembl version. They are essentially the same set of As,Ts,Cs and Gs but the NCBI version starts counting the nucleotides on each chromosome from 0, while Ensembl starts counting from 1. So, it doesn't matter which version you use, but we need to be consistent and get all three of the above file sets from the same source. 
+Before we get started downloading these files, there is an important caveat to discuss. There are two major "versions" of most genomes. One is the NCBI version, the other is the Ensembl version. They are essentially the same set of As,Ts,Cs and Gs but the NCBI version starts counting the nucleotides on each chromosome from 0, while Ensembl starts counting from 1. It doesn't matter which version you use, both are perfectly fine, but you need to be consistent and get all three of the above file sets from the same source. If you mix them up, you will have a lot of confusion to deal with in any downstream analysis, especially analysis that might involve annotations of regulatory elements or SNPs.
 
-For this guide, I am going to arbitrarily choose to use Ensembl. At the time of writing, the most recent genome annotation was GRC38 release 80. So that is what we will use for each model system:
+For this guide, I am going to use Ensembl. At the time of writing, the most recent genome annotation was GRC38 release 80. So that is what we will use for each model system:
 
 ## Genome sequence file:
 Human: (ftp://ftp.ensembl.org/pub/release-80/fasta/homo_sapiens/dna/Homo_sapiens.GRCh38.dna.primary_assembly.fa.gz)  
 Mouse: (ftp://ftp.ensembl.org/pub/release-80/fasta/mus_musculus/dna/Mus_musculus.GRCm38.dna.primary_assembly.fa.gz)  
+
 I would recommend loading this Genome Sequence file onto Pegasus and putting it in the following location:  
 `~/RNASeq/GRCh38`  
 or   
 `~/RNASeq/GRCm38`
 
 Find other species here: (ftp://ftp.ensembl.org/pub/release-80/fasta/)  
-When selecting which genome assembly file to download (for other species), select the primary_assembly instead of the top-level (if such a distinction is available for the species). The top level contains information about additional haplotypes that will not be useful in RNA-Seq analysis. You should also select the file that is called .dna. or .dna_sm. rather than .dna_rm. These phrases refer to the masking of the genome. .dna. is unmasked, .dna_sm. is 'soft-masked' by making repeat regions be lowercase nucleotides (makes no difference to any aligners that I know of). The .dna_rm. files have repeat regions converted to Ns. This will cause issues with RNA-Seq analysis by artificially removing part of your signal (not to mention that masking is far from perfect anyway). 
 
-Obviously, when new genome annotations come out, use those instead of the release 38, version 80 that we are using now. 
+When selecting which genome assembly file to download (for other species), select the primary_assembly instead of the top-level (if such a distinction is available for the species). The top level contains information about additional haplotypes that will not be useful in RNA-Seq analysis. You should also select the file that is called .dna. or .dna_sm. rather than .dna_rm. These phrases refer to the masking of the genome: .dna. is unmasked, .dna_sm. is 'soft-masked' by making repeat regions be lowercase nucleotides (this makes no difference to any aligners that I know of). The .dna_rm. files have repeat regions converted to Ns, but note that this will cause issues with RNA-Seq analysis by artificially removing part of your signal (not to mention that masking is far from perfect anyway). 
+
+Obviously, when new genome annotations come out, use the new release instead of release 38, version 80 that we are using now. 
 
 ## Genome index file:
 Pre-built indexes for Bowtie2 can be found on its home page: http://bowtie-bio.sourceforge.net/bowtie2/index.shtml
