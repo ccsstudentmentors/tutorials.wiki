@@ -28,8 +28,9 @@ You have to install STAR before you use it.
 
 3. Download the appropriate STAR executable. (Select **STAR** or **STARlong**. Right click **View Raw** and select **copy link address.**  In your terminal, navigate to the appropriate folder and download STAR. 
 `wget https://github.com/alexdobin/STAR/blob/master/bin/Linux_x86_64/STAR?raw=true --no-check-certificate`
+'chmod u+x STAR'
 
-> STARlong is more efficient for reads > 200b but is incompatible with Cufflinks. No check certificate allows us to download from GitHub. 
+> STARlong is more efficient for reads > 200b but is incompatible with Cufflinks. 'No check certificate' allows us to download from GitHub. 'chmod' allows us to execute STAR. 
 
 4. That's it!
 
@@ -50,43 +51,6 @@ Basic Options for STAR:
 
 Here's an example STAR command to generate genome indices. I stored my newly created directory in a folder called "genomeindices" and I keep my original fasta/annotation files in "Genomefiles"
 
-`
-#!/bin/bash
-#BSUB -J deplex
-#BSUB -o %J.out
-#BSUB -e %J.err
-#BSUB -q bigmem
-#BSUB -W 48:00
-#BSUB -n 16
-#BSUB -r "span[ptile=8]"
-#BSUB -B
-#BSUB -u louiscai@med.miami.edu
-#BSUB -N
-#BSUB -P hlab
-
-/nethome/louiscai/Github/STAR/STAR --runThreadN 16 --runMode genomeGenerate --genomeDir /nethome/louiscai/Github/genomeindices --genomeFastaFiles /nethome/louiscai/Github/Genomefiles/Homo_sapiens.GRCh37.75.dna.primary_assembly.fa --sjdbGTFfile /nethome/louiscai/Github/Genomefiles/gencode.v19.annotation.gtf --sjdbOverhang 100
-
-`
 
 > STAR requires more RAM than General has. That's why we use bigmem on Pegasus. 
 
-
-
-Next run STAR with the following options: 
-
-
-## Running your first job.
-### Input Files. 
-Single end, Paired-End (already trimmed, quality checked) 
-
-###Standard Options 
-
-
--Compressed in gz format (need zcat option)
--bz2**?
-
-
-
-## Additional Options 
-Quant Mode and preparing for EdgeR and DeSeq2
-Star-Fusion
