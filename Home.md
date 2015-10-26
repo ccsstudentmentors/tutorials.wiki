@@ -3,6 +3,8 @@
 
 Welcome to the wiki for RNA-Seq Tutorials brought to you by the University of Miami's Center for Computational Science Student Mentors! We hope that this wiki (and the accompanying scripts in the github repository) will be a helpful guide to you as you embark on the journey of analyzing an RNA-Seq data set!
 
+Please note that these tutorials assume you already have a basic handle on unix/linux. 
+
 # Table of Contents
 <ol start="1">
    <li><strong>Module 1 - Preparations</strong></li>
