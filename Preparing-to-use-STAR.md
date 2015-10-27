@@ -40,6 +40,8 @@ chmod u+x STAR
 Before we run STAR, we have to generate the genome we are going to align to. 
 You need reference genome sequences (FASTA files) and an annotation file (.GTF) [**MATT WRITE HERE!**]
 
+**NOTE:** Make sure that you select the queue "bigmem" for generating the genome index and for running STAR.  Star requires "Big memory" (bigmem), and the queue is aptly named to explain what it is used for.  So don't run this on another queue; it will fail.  And we will laugh at you... 
+
 ```
 Basic Options for STAR: 
  --runThreadN NumberOfThreads
