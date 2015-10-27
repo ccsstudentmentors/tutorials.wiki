@@ -40,10 +40,6 @@ chmod u+x STAR
 Before we run STAR, we have to generate the genome we are going to align to. 
 You need reference genome sequences (FASTA files) and an annotation file (.GTF) [**MATT WRITE HERE!**]
 
-**NOTE:** Make sure that you select the queue "bigmem" for generating the genome index and for running STAR.  Star requires "big memory" (bigmem), and the queue is aptly named to explain what it is used for.  So don't run this on another queue; it will fail.  And we will laugh at you... 
-
-The script below that shows how to generate the genome index file serves as an example on how to set the queue properly.
-
 ```
 Basic Options for STAR: 
  --runThreadN NumberOfThreads
@@ -53,6 +49,10 @@ Basic Options for STAR:
  --sjdbGTFfile /path/to/annotations.gtf
  --sjdbOverhang ReadLength-1 
 ```
+
+**NOTE:** Make sure that you select the queue "bigmem" for generating the genome index and for running STAR.  Star requires "big memory" (bigmem), and the queue is aptly named to explain what it is used for.  So don't run this on another queue; it will fail.  And we will laugh at you... 
+
+The script below that shows how to generate the genome index file serves as an example on how to set the queue properly.
 
 > Threads indicates the amount of cores you will be using on Pegasus, sjdbOverhang specifies the length of the sequence around each annotated junction. This ideally is the length of your read "-1". However, you can very frequently use 100 in generic cases. 
 
