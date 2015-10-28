@@ -1,8 +1,8 @@
 Now that you have counted how many reads aligned to each gene for each sample, you can perform your gene-level differential expression testing!
 
-You have a choice for this final step though -- edgeR or DESeq2 (or many others that I won't cover)?
+There are several possible tools you can use at this step, but we recommend using either edgeR or DESeq2.
 
-Honestly, both programs are great. They both use relatively similar statistical models to analyze the data. Many people run both analyses and simply use the differentially expressed genes found by both programs. So proceed however you see fit.
+Honestly, both of these programs are great. They both use relatively similar statistical models to analyze the data. Many people run both analyses and simply use the differentially expressed genes found by both programs. So proceed however you see fit.
 
 If you are looking for the easiest one to start with, I'd go with DESeq2. If you followed my earlier advice and used geneIDs for the read counting step, then running DESeq2 requires very, very few lines of code.
 
