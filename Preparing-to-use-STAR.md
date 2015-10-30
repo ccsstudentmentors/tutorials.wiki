@@ -20,7 +20,7 @@ Trimming is done with software called [Trimmomatic](http://www.usadellab.org/cms
 
 *will complete explanation later*
 
-'''
+```
 module load java
 unset _JAVA_OPTIONS
 java -Djava.io.tmpdir=/scratch/projects/hlab/kalawa_tmp/./name_tmp -jar /nethome/kalawa/software/Trimmomatic-0.33/trimmomatic-0.33.jar \
@@ -30,7 +30,7 @@ PE -phred33 -trimlog /nethome/kalawa/files/TrimmomaticCrop/./name_log.txt ./name
 /nethome/kalawa/files/TrimmomaticAdapter/./name_reverse_paired.fq.gz \
 /nethome/kalawa/files/TrimmomaticAdapter/./name_reverse_unpaired.fq.gz \
 ILLUMINACLIP:/nethome/mfield/software/Trimmomatic-0.32/adapters/TruSeq2-PE.fa:2:30:10 LEADING:20 TRAILING:20  MINLEN:30
-'''
+```
 
 [Documentation, Link to original STAR  paper](http://www.ncbi.nlm.nih.gov/pmc/articles/PMC3530905/)
 
