@@ -13,7 +13,24 @@ http://labshare.cshl.edu/shares/gingeraslab/www-data/dobin/STAR/STARreleases/2.4
 ## Introduction
 STAR (Spliced Transcripts Alignment to a Reference) is currently the fastest aligner around. Before using STAR, you need to  make sure your RNA-Seq data (fastq.gz files) have been trimmed and quality checked. In this tutorial, we will demonstrate how to align paired-end data to the Hg19 genome. We will also demonstrate how to prepare your data for use in differential expression analysis (EdgeR, DeSeq2)
 
-Example trimming code: (KARAM!)
+Trimming is done with software called [Trimmomatic](http://www.usadellab.org/cms/?page=trimmomatic). Once you've extracted the package, see example code below on how to trim paired end data.
+
+-Djava.io.tmpdir= a temporary directory for trimmomatic to use
+-jar specify the location of the trimmomatic jar file
+
+*will complete explanation later*
+
+'''
+module load java
+unset _JAVA_OPTIONS
+java -Djava.io.tmpdir=/scratch/projects/hlab/kalawa_tmp/./name_tmp -jar /nethome/kalawa/software/Trimmomatic-0.33/trimmomatic-0.33.jar \
+PE -phred33 -trimlog /nethome/kalawa/files/TrimmomaticCrop/./name_log.txt ./name_R1_001.fastq.gz \
+./name_R2_001.fastq.gz /nethome/kalawa/files/TrimmomaticAdapter/./name_forward_paired.fq.gz \
+/nethome/kalawa/files/TrimmomaticAdapter/./name_forward_unpaired.fq.gz \
+/nethome/kalawa/files/TrimmomaticAdapter/./name_reverse_paired.fq.gz \
+/nethome/kalawa/files/TrimmomaticAdapter/./name_reverse_unpaired.fq.gz \
+ILLUMINACLIP:/nethome/mfield/software/Trimmomatic-0.32/adapters/TruSeq2-PE.fa:2:30:10 LEADING:20 TRAILING:20  MINLEN:30
+'''
 
 [Documentation, Link to original STAR  paper](http://www.ncbi.nlm.nih.gov/pmc/articles/PMC3530905/)
 
