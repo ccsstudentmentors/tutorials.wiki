@@ -9,7 +9,7 @@ Single end, Paired-End (already trimmed, quality checked)
 1. Navigate to the folder with your files. 
 2. Make a list of your samples using the code 
 ```
-ls > samples.txt
+ls *gz > samples.txt
 ```
 3. Using FileZilla, transfer samples.txt to your local machine and open with a text editor (such as TextWrangler). 
 It may appear like this 
@@ -73,10 +73,88 @@ MM094_GCCAAT_L007
 ```
 
 ###Standard Options 
+A general strategy is to always test your options on one set of files first. This will ensure everything is installed correctly. Then you can write a bash script to automate this for all of your samples. 
+
+Here's an example of STAR being run on one sample. 
+
+```
+#!/bin/bash
+#BSUB -J deplex
+#BSUB -o %J.out
+#BSUB -e %J.err
+#BSUB -q bigmem
+#BSUB -W 48:00
+#BSUB -n 16
+#BSUB -r "span[ptile=8]"
+#BSUB -B
+#BSUB -u louiscai@med.miami.edu
+#BSUB -N
+#BSUB -P hlab
 
 
--Compressed in gz format (need zcat option)
--bz2**?
+
+/nethome/louiscai/Github/STAR/STAR --runThreadN 16 --genomeDir /nethome/louiscai/Github/genomeindices \
+--readFilesIn /scratch/projects/hlab/louis/polyA_rnaseq_UM/MM100T.0708_2_1_forward_paired.fq.gz \
+/scratch/projects/hlab/louis/polyA_rnaseq_UM/MM100T.0708_2_3_forward_unpaired.fq.gz \
+--readFilesCommand zcat --outSAMtype BAM SortedByCoordinate --chimSegmentMin 12 \
+--quantMode TranscriptomeSAM GeneCounts --alignIntronMax 200000 --alignMatesGapMax 200000 \
+--alignSJDBoverhangMin 10 --chimJunctionOverhangMin 12 --twopassMode Basic --twopass1readsN -1 \
+--outSAMstrandField intronMotif --outFileNamePrefix ./MM100T.0708_
+```
+
+* --genomeDir specifies location of the genome 
+* --readFilesIn specifies the two input (paired files) 
+* --readFilesCommand zcat indicates the files are in gz format. 
+* --outSAMtype lets you choose between SAM and BAM formats. 
+* --alignIntronMax, --alignMatesGapMax, --align SJDBoverhangMin, are standard ENCODE options 
+* --chimSegmentMin and -- chimJunctionOverhangMin are Fusion options. 
+* --outSAMstrandField intronMotif allows for compatability with cufflinks. 
+* --outFileNamePrefix names the output file. 
+* --twopassMode Basic and --twopass1readsN -1 allow for each sample to be independently mapped twice.
+
+
+To make your script work for all samples, you can write a bash script that writes a unique script for each of your samples. 
+* make sure your samples file is formatted correctly 
+* add the following to the top of your script. 
+```
+for samp in `cat samples2.txt`
+    do
+```
+* add "echo" in front of each line 
+* add quotes (') surrounding each command. 
+* add >> the sample.sh at the end of each line. 
+* replace the sample name, such as _MM100T.0708_, with _'${samp}'_
+
+Your script should now look like the following. 
+
+```
+for samp in `cat samples2.txt`
+    do
+echo ${samp}
+   echo '#!/bin/bash' >> starcomplete/${samp}.sh
+echo '#BSUB -J '${samp}'' >> starcomplete/${samp}.sh
+echo '#BSUB -e run.err' >> starcomplete/${samp}.sh
+echo '#BSUB -o run.out' >> starcomplete/${samp}.sh
+echo '#BSUB -W 48:00' >> starcomplete/${samp}.sh           # <- that is your wall time, you probably do not need to specify that
+echo '#BSUB -n 4' >> starcomplete/${samp}.sh
+echo '#BSUB -R "span[ptile=4]"' >> starcomplete/${samp}.sh
+echo '#BSUB -u louiscai@med.miami.edu' >> starcomplete/${samp}.sh
+echo '#BSUB -q bigmem'  >> starcomplete/${samp}.sh
+
+
+echo '/nethome/louiscai/Github/STAR/STAR --runThreadN 16 --genomeDir /nethome/louiscai/Github/genomeindices \
+--readFilesIn /scratch/projects/hlab/louis/polyA_rnaseq_UM/'${samp}'_2_1_forward_paired.fq.gz \
+/scratch/projects/hlab/louis/polyA_rnaseq_UM/'${samp}'_2_3_forward_unpaired.fq.gz \
+--readFilesCommand zcat --outSAMtype BAM SortedByCoordinate --chimSegmentMin 12 \
+--quantMode TranscriptomeSAM GeneCounts --alignIntronMax 200000 --alignMatesGapMax 200000 \
+--alignSJDBoverhangMin 10 --chimJunctionOverhangMin 12 --twopassMode Basic --twopass1readsN -1 \
+--outSAMstrandField intronMotif --outFileNamePrefix ./starcomplete/'${samp}'_' >> starcomplete/${samp}.sh
+
+
+bsub < /scratch/projects/hlab/louis/polyA_rnaseq_UM/starcomplete/${samp}.sh
+done
+```
+
 
 
 
