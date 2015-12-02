@@ -95,7 +95,7 @@ Here's an example of STAR being run on one sample.
 
 /nethome/louiscai/Github/STAR/STAR --runThreadN 16 --genomeDir /nethome/louiscai/Github/genomeindices \
 --readFilesIn /scratch/projects/hlab/louis/polyA_rnaseq_UM/MM100T.0708_2_1_forward_paired.fq.gz \
-/scratch/projects/hlab/louis/polyA_rnaseq_UM/MM100T.0708_2_3_forward_unpaired.fq.gz \
+/scratch/projects/hlab/louis/polyA_rnaseq_UM/MM100T.0708_2_1_reverse_paired.fq.gz \
 --readFilesCommand zcat --outSAMtype BAM SortedByCoordinate --chimSegmentMin 12 \
 --quantMode TranscriptomeSAM GeneCounts --alignIntronMax 200000 --alignMatesGapMax 200000 \
 --alignSJDBoverhangMin 10 --chimJunctionOverhangMin 12 --twopassMode Basic --twopass1readsN -1 \
@@ -144,7 +144,7 @@ echo '#BSUB -q bigmem'  >> starcomplete/${samp}.sh
 
 echo '/nethome/louiscai/Github/STAR/STAR --runThreadN 16 --genomeDir /nethome/louiscai/Github/genomeindices \
 --readFilesIn /scratch/projects/hlab/louis/polyA_rnaseq_UM/'${samp}'_2_1_forward_paired.fq.gz \
-/scratch/projects/hlab/louis/polyA_rnaseq_UM/'${samp}'_2_3_forward_unpaired.fq.gz \
+/scratch/projects/hlab/louis/polyA_rnaseq_UM/'${samp}'_2_1_reverse_paired.fq.gz \
 --readFilesCommand zcat --outSAMtype BAM SortedByCoordinate --chimSegmentMin 12 \
 --quantMode TranscriptomeSAM GeneCounts --alignIntronMax 200000 --alignMatesGapMax 200000 \
 --alignSJDBoverhangMin 10 --chimJunctionOverhangMin 12 --twopassMode Basic --twopass1readsN -1 \
@@ -155,8 +155,24 @@ bsub < /scratch/projects/hlab/louis/polyA_rnaseq_UM/starcomplete/${samp}.sh
 done
 ```
 
+Here are examples of output files. 
+```
+MM10T.0708_Aligned.sortedByCoord.out.bam
+MM10T.0708_Aligned.toTranscriptome.out.bam
+MM10T.0708_Chimeric.out.junction
+MM10T.0708_Chimeric.out.sam
+MM10T.0708_Log.final.out
+MM10T.0708_Log.out
+MM10T.0708_Log.progress.out
+MM10T.0708_ReadsPerGene.out.tab
+MM10T.0708_SJ.out.tab
+MM10T.0708__STARgenome
+MM10T.0708__STARpass1
+```
 
+There are two BAM files. The sortedByCoord.out.bam file can be used in downstream applications such as Cufflinks and HTSeq. 
 
+The Aligned.toTranscriptome.out.bam (alignments are translated to transcript coordinates) and the ReadPerGene.out.tab are products of using quantmode. You can directly use the ReadPerGene.out.tab file for EdgeR and DeSeq2. Note that if your data is stranded, you will get two columns in your ReadperGene.out.tab. If Column 3 is sense data, then column 4 is antisense data (and vice versa).  
 
 ## Additional Options 
 Quant Mode and preparing for EdgeR and DeSeq2
